@@ -3,12 +3,15 @@
 
 
 def check_public_leak_buggy(doc_text, internal_keywords):
-    lines = doc_text.splitlines()
-    leaked = []
+    if not doc_text:
+        return []
 
-    for line in lines:
+    leaked = []
+    seen = set()
+
+    for line in doc_text.splitlines():
         for kw in internal_keywords:
-            for other in lines:
-                if kw in line and line == other and kw not in leaked:
-                    leaked.append(kw)
+            if kw in line and kw not in seen:
+                leaked.append(kw)
+                seen.add(kw)
     return leaked
